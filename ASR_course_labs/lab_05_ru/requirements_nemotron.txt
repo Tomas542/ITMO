@@ -1,0 +1,9 @@
+# Отдельная среда для NVIDIA Nemotron 3.5 ASR Streaming 0.6B.
+# Она не может использовать среду GigaAM: этому чекпойнту требуется Transformers >=5.13,
+# тогда как GigaAM 0.1 требует PyTorch <=2.5.1 и Transformers 4.x.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+numpy>=2.0
+datasets==5.2.0
+transformers>=5.13.0
+soundfile

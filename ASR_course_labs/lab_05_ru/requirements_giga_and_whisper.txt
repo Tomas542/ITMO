@@ -1,0 +1,13 @@
+# GigaAM 0.1 требует PyTorch и TorchAudio версии не новее 2.5.1.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1+cu124
+torchaudio==2.5.1+cu124
+numpy>=2.0
+datasets==2.21.0
+fsspec[http]==2024.6.1
+huggingface-hub==0.25.2
+packaging==24.2
+faster-whisper
+transformers==4.46.3
+gigaam
+soundfile
