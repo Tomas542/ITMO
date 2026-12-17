@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отчёт: DDPM для FashionMNIST</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem auto; max-width: 980px; line-height: 1.45; }
+    img { max-width: 100%; }
+    code { background: #f4f4f4; padding: 0.1rem 0.3rem; }
+  </style>
+</head>
+<body>
+  <h1>Отчёт: DDPM для FashionMNIST</h1>
+  <h2>Воспроизведение</h2>
+  <ul>
+    <li>Seed зафиксирован до загрузки данных и инициализации сети: 42</li>
+    <li>Устройство: NVIDIA H100 80GB HBM3</li>
+    <li>Ширина UNet: 64</li>
+    <li>Эпох запрошено: 40, завершено: 40</li>
+    <li>Лучшая эпоха по val MSE: 32, значение 0.0319</li>
+    <li>Последняя эпоха: train MSE 0.0366, val MSE 0.0384</li>
+    <li>Расписание: линейное β, T = 1000. Сеть предсказывает шум ε</li>
+    <li>Условие генерации: класс FashionMNIST и тип преобразования</li>
+    <li>Сэмплер: DDIM, 50 шагов, η = 0</li>
+    <li>Возобновление: weights/last.pt</li>
+  </ul>
+  <h2>Данные и преобразования</h2>
+  <p>Обучающая часть FashionMNIST, 60000 изображений 28×28, пиксели в [-1, 1].
+  Валидация — первые 1000 изображений тестовой части.</p>
+  <p>Набор: identity, hflip, rot90, rot180, rot270. Индекс преобразования
+  <code>(index * 1000003 + seed) % 5</code>.</p>
+  <p>Тестовое изображение 0, класс Ankle boot.
+  Назначено <code>rot90</code>.</p>
+  <h2>Результаты</h2>
+  <img src="figures/loss.png" alt="Кривая обучения">
+  <img src="figures/samples.png" alt="Сэмплы DDIM по классам">
+  <img src="figures/conditions.png" alt="Условие по преобразованию">
+  <img src="figures/transforms.png" alt="Преобразования">
+  <img src="figures/forward.png" alt="Прямой процесс">
+  <img src="figures/trajectory.png" alt="Траектория DDIM">
+</body>
+</html>

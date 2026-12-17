@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=3 uv run --project .. gui.py --weights weights
