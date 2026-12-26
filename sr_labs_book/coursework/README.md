@@ -1,7 +1,5 @@
 # Coursework: Whisper speaker verification with a time-pool branch
 
-Results of the experiments are collected in [REPORT.md](REPORT.md).
-
 This folder trains an unfrozen Whisper-tiny speaker model on the VoxCeleb1 split used by lab 6, with one extra branch after the encoder.
 
 Lab 6 trained on VoxCeleb1 dev speakers, not VoxCeleb2. The public Whisper tiny weights are the ASR pretrain. Coursework keeps that protocol: `iden_split` labels 1 and 2, test speakers from `vox1_meta.csv` excluded, and VoxCeleb1-O cleaned (`veri_test2.txt`) for EER.
