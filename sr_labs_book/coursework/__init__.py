@@ -1,0 +1,1 @@
+"""Coursework speaker-verification trainer."""
