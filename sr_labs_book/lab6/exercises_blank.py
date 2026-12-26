@@ -15,6 +15,7 @@ import torch.nn.functional as F
 from torch import Tensor
 from torch.nn import Parameter
 from torch.utils.data import Dataset
+from tqdm import tqdm
 
 import whisper
 from whisper.model import (
@@ -391,7 +392,7 @@ def train_network(train_loader, main_model, optimizer, scheduler, num_epoch, ver
     counter = 0
     index   = 0
 
-    for data, data_label in train_loader:
+    for data, data_label in tqdm(train_loader, desc=f"Training epoch {num_epoch}", leave=False):
 
         data  = data.to(device)
         label = torch.as_tensor(data_label, dtype=torch.long, device=device)
